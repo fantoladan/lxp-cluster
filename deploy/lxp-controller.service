@@ -1,0 +1,21 @@
+[Unit]
+Description=LXP cluster controller
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=lxp-cluster
+Group=lxp-cluster
+WorkingDirectory=/opt/lxp-cluster
+EnvironmentFile=/etc/lxp-cluster/controller.env
+ExecStart=/usr/bin/python3 -B /opt/lxp-cluster/controller.py --bind ${CLIENT_IP} --nodes /etc/lxp-cluster/nodes.json --state /var/lib/lxp-cluster/desired.json
+Restart=on-failure
+RestartSec=2
+StateDirectory=lxp-cluster
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
