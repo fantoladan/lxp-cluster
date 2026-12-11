@@ -1,0 +1,21 @@
+[Unit]
+Description=LXP cluster agent
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=lxp-cluster
+Group=lxp-cluster
+WorkingDirectory=/opt/lxp-cluster
+EnvironmentFile=/etc/lxp-cluster/agent.env
+ExecStart=/usr/bin/python3 -B /opt/lxp-cluster/agent.py --name ${NODE_NAME} --bind ${PRIVATE_IP}
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
